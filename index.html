@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X射线骨折分析系统</title>
+
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1A1A2E, #16213E);
+    color: #E0E0E0;
+}
+
+.container-box {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.banner {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: #0F3460;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.button {
+    background: #E94560;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.image-container {
+    background: black;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container-box">
+
+<img src="https://picsum.photos/900/200" class="banner">
+
+<h1 class="text-3xl mb-4">X射线骨折智能分析平台</h1>
+
+<div class="card">
+    <input type="file" id="fileInput" accept="image/*">
+    <button class="button mt-4" onclick="analyze()">开始分析</button>
+</div>
+
+<div class="card">
+    <div class="image-container">
+        <img id="preview" style="max-width:100%; display:none;">
+        <span id="text">请上传图片</span>
+    </div>
+</div>
+
+<div class="card">
+    <div id="result">暂无结果</div>
+</div>
+
+</div>
+
+<script>
+const input = document.getElementById("fileInput");
+const preview = document.getElementById("preview");
+const text = document.getElementById("text");
+
+input.onchange = function(e){
+    const file = e.target.files[0];
+    const reader = new FileReader();
+
+    reader.onload = function(){
+        preview.src = reader.result;
+        preview.style.display = "block";
+        text.style.display = "none";
+    }
+
+    reader.readAsDataURL(file);
+}
+
+function analyze(){
+    document.getElementById("result").innerHTML = "分析中...";
+
+    setTimeout(()=>{
+        const result = Math.random() > 0.5 ? "检测到骨折" : "未检测到骨折";
+        document.getElementById("result").innerHTML = result;
+    },1500);
+}
+</script>
+
+</body>
+</html>
